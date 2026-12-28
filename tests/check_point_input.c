@@ -9,6 +9,11 @@
 
 
 
+static const long INPUT_MIN = -5;
+static const long INPUT_MAX =  5;
+
+
+
 void mpfr_mpfi_set_inf(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const int sign)
 {
     mpfr_set_inf(mpfr_res, sign);
@@ -109,13 +114,13 @@ void test_point_input_per_prec(const mpfr_prec_t prec)
 
 
 
-    for (long i = -5; i <= 5; i++)
+    for (long i = INPUT_MIN; i <= INPUT_MAX; i++)
     {
         mpfr_mpfi_set_si(mpfr_x, mpfi_x, i, MPFR_RNDN);
 
 
 
-        for (long j = i; j <= 5; j++)
+        for (long j = i; j <= INPUT_MAX; j++)
         {
             mpfr_mpfi_set_si(mpfr_y, mpfi_y, j, MPFR_RNDN);
 
