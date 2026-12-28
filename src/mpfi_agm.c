@@ -76,10 +76,12 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
     bool is_converged = false;
 
-    mpfi_t intersection_ag, res_a, res_a_prev, res_g, res_g_prev, tmp_a, tmp_g;
+    mpfi_t hull, hull_prev, intersection_ag, res_a, res_a_prev, res_g, res_g_prev, tmp_a, tmp_g;
 
 
 
+    mpfi_init2( hull            , mpfi_prec );
+    mpfi_init2( hull_prev       , mpfi_prec );
     mpfi_init2( intersection_ag , mpfi_prec );
     mpfi_init2( res_a           , mpfi_prec );
     mpfi_init2( res_a_prev      , mpfi_prec );
@@ -93,11 +95,21 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
     mpfi_set(res_a_prev, op1);
     mpfi_set(res_g_prev, op2);
 
+    mpfi_union(hull_prev, res_a_prev, res_g_prev);
+
 
 
     for (mpfr_prec_t i = 0; i < mpfi_prec + MPFI_AGM_EXTRA_ITERATIONS; i++)
     {
         mpfi_agm_step_tmp(res_a, res_g, tmp_a, tmp_g, res_a_prev, res_g_prev);
+
+        /*
+            The hull of both means always encloses the AGM.
+            The intersection with the previous hull discards the growth caused by rounding errors.
+        */
+
+        mpfi_union(hull, res_a, res_g);
+        mpfi_intersect(hull, hull, hull_prev);
 
         mpfi_intersect(intersection_ag, res_a, res_g);
 
@@ -105,6 +117,7 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
         if (is_converged) break;
 
+        mpfi_set(hull_prev, hull);
         mpfi_set(res_a_prev, res_a);
         mpfi_set(res_g_prev, res_g);
     }
@@ -113,7 +126,7 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
     if (is_converged)
     {
-        mpfi_union(res, res_a, res_g);
+        mpfi_set(res, hull);
     }
     else
     {
@@ -122,6 +135,8 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
 
 
+    mpfi_clear( hull            );
+    mpfi_clear( hull_prev       );
     mpfi_clear( intersection_ag );
     mpfi_clear( res_a           );
     mpfi_clear( res_a_prev      );
