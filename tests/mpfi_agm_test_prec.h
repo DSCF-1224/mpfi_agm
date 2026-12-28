@@ -14,4 +14,7 @@ static const int TEST_LOW_PREC_LIST_LEN = sizeof(TEST_LOW_PREC_LIST) / sizeof(TE
 /* Extra precision of the references computed by `mpfi_agm` itself */
 static const mpfr_prec_t TEST_REF_EXTRA_PREC = 200;
 
+/* The ratio of the inputs ranges from about 2^(-TEST_RATIO_EXP_MAX) to about 2^TEST_RATIO_EXP_MAX */
+static const long TEST_RATIO_EXP_MAX = 1000;
+
 #endif /*  MPFI_AGM_TEST_PREC_H */
