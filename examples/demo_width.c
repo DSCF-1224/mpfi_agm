@@ -16,6 +16,7 @@
 
 
 
+static const long INPUT_MIN = 1;
 static const long INPUT_MAX = 5;
 
 static const mpfr_prec_t SWEEP_PREC_MIN =   24;
@@ -64,9 +65,9 @@ void print_table(const mpfr_prec_t prec)
 
     printf("prec %ld\n", (long) prec);
 
-    for (long x = 1; x <= INPUT_MAX; x++)
+    for (long x = INPUT_MIN; x <= INPUT_MAX; x++)
     {
-        for (long y = 1; y <= INPUT_MAX; y++)
+        for (long y = INPUT_MIN; y <= INPUT_MAX; y++)
         {
             const double width = measure_width(prec, x, y);
 
@@ -93,8 +94,8 @@ void print_sweep(void)
     mpfr_prec_t prec_max = 0;
 
     for (mpfr_prec_t prec = SWEEP_PREC_MIN; prec <= SWEEP_PREC_MAX; prec++)
-    for (long x = 1; x <= INPUT_MAX; x++)
-    for (long y = 1; y <= INPUT_MAX; y++)
+    for (long x = INPUT_MIN; x <= INPUT_MAX; x++)
+    for (long y = INPUT_MIN; y <= INPUT_MAX; y++)
     {
         const double width = measure_width(prec, x, y);
 
