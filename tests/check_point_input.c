@@ -12,6 +12,9 @@
 static const long INPUT_MIN = -5;
 static const long INPUT_MAX =  5;
 
+/* The AGM is NaN or zero for smaller inputs, so that the relative width is meaningless */
+static const long WIDTH_INPUT_MIN = 1;
+
 
 
 void mpfr_mpfi_set_inf(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const int sign)
@@ -202,11 +205,53 @@ void test_point_input_per_prec(const mpfr_prec_t prec)
 
 
 
+/* The results for point inputs must be narrow enough to be used as references by other tests */
+
+void test_point_input_width_per_prec(const mpfr_prec_t prec)
+{
+    mpfr_t diam;
+    mpfi_t res, x, y;
+
+    mpfr_init2(diam, prec);
+
+    mpfi_init2(res , prec);
+    mpfi_init2(x   , prec);
+    mpfi_init2(y   , prec);
+
+
+
+    for (long i = WIDTH_INPUT_MIN; i <= INPUT_MAX; i++)
+    for (long j = WIDTH_INPUT_MIN; j <= INPUT_MAX; j++)
+    {
+        mpfi_set_si(x, i);
+        mpfi_set_si(y, j);
+
+        mpfi_agm(res, x, y);
+
+        mpfi_diam_rel(diam, res);
+
+        /* The limit is 2^5 in units of 2^(-prec). See `examples/demo_width.c` for the measured widths */
+
+        assert( mpfr_cmp_ui_2exp(diam, 1, 5 - prec) <= 0 );
+    }
+
+
+
+    mpfr_clear( diam );
+
+    mpfi_clear( res );
+    mpfi_clear( x   );
+    mpfi_clear( y   );
+}
+
+
+
 int main(void)
 {
     for (int i = 0; i < TEST_PREC_LIST_LEN; i++)
     {
         test_point_input_per_prec(TEST_PREC_LIST[i]);
+        test_point_input_width_per_prec(TEST_PREC_LIST[i]);
     }
 
     return EXIT_SUCCESS;
