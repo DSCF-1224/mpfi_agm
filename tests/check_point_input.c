@@ -205,6 +205,47 @@ void test_point_input_per_prec(const mpfr_prec_t prec)
 
 
 
+/* See `TEST_RATIO_EXP_MAX` for the range of the ratio of the inputs */
+
+void test_large_ratio_per_prec(const mpfr_prec_t prec)
+{
+    mpfr_t mpfr_res, mpfr_x, mpfr_y;
+    mpfi_t mpfi_res, mpfi_x, mpfi_y;
+
+    mpfr_init2(mpfr_res , prec);
+    mpfr_init2(mpfr_x   , prec);
+    mpfr_init2(mpfr_y   , prec);
+
+    mpfi_init2(mpfi_res , prec);
+    mpfi_init2(mpfi_x   , prec);
+    mpfi_init2(mpfi_y   , prec);
+
+
+
+    mpfr_mpfi_set_si(mpfr_x, mpfi_x, 1, MPFR_RNDN);
+
+    for (long i = -TEST_RATIO_EXP_MAX; i <= TEST_RATIO_EXP_MAX; i++)
+    {
+        mpfr_set_si_2exp(mpfr_y, 3, i, MPFR_RNDN);
+
+        mpfi_set_fr(mpfi_y, mpfr_y);
+
+        test_point_input_unit_half(mpfr_res, mpfr_x, mpfr_y, mpfi_res, mpfi_x, mpfi_y);
+    }
+
+
+
+    mpfr_clear( mpfr_res );
+    mpfr_clear( mpfr_x   );
+    mpfr_clear( mpfr_y   );
+
+    mpfi_clear( mpfi_res );
+    mpfi_clear( mpfi_x   );
+    mpfi_clear( mpfi_y   );
+}
+
+
+
 /* The results for point inputs must be narrow enough to be used as references by other tests */
 
 void test_point_input_width_per_prec(const mpfr_prec_t prec)
@@ -252,6 +293,15 @@ int main(void)
     {
         test_point_input_per_prec(TEST_PREC_LIST[i]);
         test_point_input_width_per_prec(TEST_PREC_LIST[i]);
+
+        test_large_ratio_per_prec(TEST_PREC_LIST[i]);
+        test_large_ratio_per_prec(TEST_PREC_LIST[i] + TEST_REF_EXTRA_PREC);
+    }
+
+    for (int i = 0; i < TEST_LOW_PREC_LIST_LEN; i++)
+    {
+        test_large_ratio_per_prec(TEST_LOW_PREC_LIST[i]);
+        test_large_ratio_per_prec(TEST_LOW_PREC_LIST[i] + TEST_REF_EXTRA_PREC);
     }
 
     return EXIT_SUCCESS;
