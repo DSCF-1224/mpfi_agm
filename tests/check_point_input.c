@@ -60,18 +60,25 @@ void test_point_input_unit_half(mpfr_ptr mpfr_res, mpfr_srcptr mpfr_x, mpfr_srcp
 {
     mpfi_agm(mpfi_res, mpfi_x, mpfi_y);
 
-    mpfr_agm(mpfr_res, mpfr_x, mpfr_y, MPFR_RNDN);
+    /* The exact AGM lies between both roundings, so that the result must contain both of them */
 
-    if ( mpfr_nan_p(mpfr_res) )
+    for (int i = 0; i < 2; i++)
     {
-        assert( mpfr_nan_p( &( mpfi_res->left  )) || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
-        assert( mpfr_nan_p( &( mpfi_res->right )) || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
-    }
-    else
-    {
-        assert( mpfr_lessequal_p( &(mpfi_res->left), mpfr_res  ) || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
-        assert( mpfr_lessequal_p( mpfr_res, &(mpfi_res->right) ) || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
-        assert( mpfi_is_inside_fr(mpfr_res, mpfi_res)            || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
+        const mpfr_rnd_t rnd = (i == 0) ? MPFR_RNDD : MPFR_RNDU;
+
+        mpfr_agm(mpfr_res, mpfr_x, mpfr_y, rnd);
+
+        if ( mpfr_nan_p(mpfr_res) )
+        {
+            assert( mpfr_nan_p( &( mpfi_res->left  )) || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
+            assert( mpfr_nan_p( &( mpfi_res->right )) || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
+        }
+        else
+        {
+            assert( mpfr_lessequal_p( &(mpfi_res->left), mpfr_res  ) || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
+            assert( mpfr_lessequal_p( mpfr_res, &(mpfi_res->right) ) || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
+            assert( mpfi_is_inside_fr(mpfr_res, mpfi_res)            || printf_res_mpfr_and_mpfi(mpfr_x, mpfr_y, mpfr_res, mpfi_x, mpfi_y, mpfi_res) );
+        }
     }
 }
 
