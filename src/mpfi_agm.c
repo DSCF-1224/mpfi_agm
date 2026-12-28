@@ -2,6 +2,15 @@
 
 
 
+/*
+    Extra iterations allowed on top of the precision, so that low precisions can also converge.
+    Each iteration roughly halves the exponent of the ratio of both means,
+    so 64 iterations cover the whole range of the 64-bit exponent of MPFR.
+*/
+#define MPFI_AGM_EXTRA_ITERATIONS 64
+
+
+
 inline static void mpfi_agm_set_nan(mpfi_ptr x)
 {
     mpfr_set_nan( &( x->left  ) );
@@ -86,7 +95,7 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
 
 
-    for (mpfr_prec_t i = 0; i < mpfi_prec; i++)
+    for (mpfr_prec_t i = 0; i < mpfi_prec + MPFI_AGM_EXTRA_ITERATIONS; i++)
     {
         mpfi_agm_step_tmp(res_a, res_g, tmp_a, tmp_g, res_a_prev, res_g_prev);
 
