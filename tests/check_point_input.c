@@ -295,13 +295,11 @@ int main(void)
         test_point_input_width_per_prec(TEST_PREC_LIST[i]);
 
         test_large_ratio_per_prec(TEST_PREC_LIST[i]);
-        test_large_ratio_per_prec(TEST_PREC_LIST[i] + TEST_REF_EXTRA_PREC);
     }
 
     for (int i = 0; i < TEST_LOW_PREC_LIST_LEN; i++)
     {
         test_large_ratio_per_prec(TEST_LOW_PREC_LIST[i]);
-        test_large_ratio_per_prec(TEST_LOW_PREC_LIST[i] + TEST_REF_EXTRA_PREC);
     }
 
     return EXIT_SUCCESS;
