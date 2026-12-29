@@ -39,7 +39,7 @@ jobs:
               run: ./build/tests/check_versions
 
             - name: Run AGM tests
-              run: ctest --test-dir build --output-on-failure -T memcheck
+              run: ctest --test-dir build --output-on-failure --no-tests=error -T memcheck
 
             - name: Show memcheck logs
               if: failure()
