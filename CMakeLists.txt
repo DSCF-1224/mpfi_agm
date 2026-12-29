@@ -51,6 +51,10 @@ target_link_libraries(mpfi_agm PRIVATE
 option(BUILD_TESTING "Build tests" ON)
 option(BUILD_EXAMPLES "Build examples" ON)
 
+# Enable `ctest`, and `ctest -T memcheck` with valgrind
+set(MEMORYCHECK_COMMAND_OPTIONS "--leak-check=full --error-exitcode=1")
+include(CTest)
+
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
