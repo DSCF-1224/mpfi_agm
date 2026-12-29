@@ -37,6 +37,10 @@ jobs:
             - name: Run AGM tests
               run: ctest --test-dir build --output-on-failure -T memcheck
 
+            - name: Show memcheck logs
+              if: failure()
+              run: tail -n +1 build/Testing/Temporary/MemoryChecker.*.log
+
             - name: Run AGM examples
               run: |
                     valgrind --leak-check=full --error-exitcode=1 ./build/examples/demo_steps
