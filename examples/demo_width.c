@@ -24,7 +24,7 @@ static const mpfr_prec_t SWEEP_PREC_MAX = 1024;
 
 
 
-double measure_width(const mpfr_prec_t prec, const long x, const long y)
+static double measure_width(const mpfr_prec_t prec, const long x, const long y)
 {
     mpfr_t diam;
     mpfi_t res, mpfi_x, mpfi_y;
@@ -59,7 +59,7 @@ double measure_width(const mpfr_prec_t prec, const long x, const long y)
 
 
 
-void print_table(const mpfr_prec_t prec)
+static void print_table(const mpfr_prec_t prec)
 {
     double width_max = 0.0;
 
@@ -84,7 +84,7 @@ void print_table(const mpfr_prec_t prec)
 
 
 
-void print_sweep(void)
+static void print_sweep(void)
 {
     double width_max = 0.0;
 

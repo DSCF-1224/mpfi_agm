@@ -9,7 +9,7 @@
 
 
 
-void demo_steps(const mpfr_prec_t mpfi_prec, const unsigned long init_x, const unsigned long init_y)
+static void demo_steps(const mpfr_prec_t mpfi_prec, const unsigned long init_x, const unsigned long init_y)
 {
     mpfr_t wid_x, wid_y, wid_intersection, wid_union;
 
