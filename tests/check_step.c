@@ -10,7 +10,7 @@
 
 
 
-int printf_res_diff_input(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcptr op1, mpfi_srcptr op2, const char* name)
+static int printf_res_diff_input(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcptr op1, mpfi_srcptr op2, const char* name)
 {
     char finalized_name[9];
 
@@ -31,7 +31,7 @@ int printf_res_diff_input(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcpt
 
 
 
-int printf_res_same_input(mpfi_srcptr input, mpfi_srcptr res_a, mpfi_srcptr res_g)
+static int printf_res_same_input(mpfi_srcptr input, mpfi_srcptr res_a, mpfi_srcptr res_g)
 {
     printf("\n");
 
@@ -46,7 +46,7 @@ int printf_res_same_input(mpfi_srcptr input, mpfi_srcptr res_a, mpfi_srcptr res_
 
 
 
-void test_diff_input_arithmetic(mpfr_ptr res, mpfr_srcptr op1, mpfr_srcptr op2, mpfr_rnd_t rnd)
+static void test_diff_input_arithmetic(mpfr_ptr res, mpfr_srcptr op1, mpfr_srcptr op2, mpfr_rnd_t rnd)
 {
     mpfr_add(res, op1, op2, rnd);
     mpfr_div_ui(res, res, 2, rnd);
@@ -54,7 +54,7 @@ void test_diff_input_arithmetic(mpfr_ptr res, mpfr_srcptr op1, mpfr_srcptr op2, 
 
 
 
-void test_diff_input_geometric(mpfr_ptr res, mpfr_srcptr op1, mpfr_srcptr op2, mpfr_rnd_t rnd)
+static void test_diff_input_geometric(mpfr_ptr res, mpfr_srcptr op1, mpfr_srcptr op2, mpfr_rnd_t rnd)
 {
     mpfr_mul(res, op1, op2, rnd);
     mpfr_sqrt(res, res, rnd);
@@ -62,7 +62,7 @@ void test_diff_input_geometric(mpfr_ptr res, mpfr_srcptr op1, mpfr_srcptr op2, m
 
 
 
-void test_diff_input_assertion(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcptr op1, mpfi_srcptr op2, const char *name)
+static void test_diff_input_assertion(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcptr op1, mpfi_srcptr op2, const char *name)
 {
     if ( mpfr_nan_p(mpfr_res) )
     {
@@ -76,7 +76,7 @@ void test_diff_input_assertion(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_
 
 
 
-void test_diff_input_unit_half(mpfr_ptr mpfr_res_a, mpfr_ptr mpfr_res_g, mpfi_ptr mpfi_res_a, mpfi_ptr mpfi_res_g, mpfi_srcptr op1, mpfi_srcptr op2)
+static void test_diff_input_unit_half(mpfr_ptr mpfr_res_a, mpfr_ptr mpfr_res_g, mpfi_ptr mpfi_res_a, mpfi_ptr mpfi_res_g, mpfi_srcptr op1, mpfi_srcptr op2)
 {
     mpfi_agm_step(mpfi_res_a, mpfi_res_g, op1, op2);
 
@@ -103,7 +103,7 @@ void test_diff_input_unit_half(mpfr_ptr mpfr_res_a, mpfr_ptr mpfr_res_g, mpfi_pt
 
 
 
-void test_diff_input_unit(mpfr_ptr mpfr_res_a, mpfr_ptr mpfr_res_g, mpfi_ptr mpfi_res_a, mpfi_ptr mpfi_res_g, mpfi_srcptr op1, mpfi_srcptr op2)
+static void test_diff_input_unit(mpfr_ptr mpfr_res_a, mpfr_ptr mpfr_res_g, mpfi_ptr mpfi_res_a, mpfi_ptr mpfi_res_g, mpfi_srcptr op1, mpfi_srcptr op2)
 {
     test_diff_input_unit_half(mpfr_res_a, mpfr_res_g, mpfi_res_a, mpfi_res_g, op1, op2);
     test_diff_input_unit_half(mpfr_res_a, mpfr_res_g, mpfi_res_a, mpfi_res_g, op2, op1);
@@ -111,7 +111,7 @@ void test_diff_input_unit(mpfr_ptr mpfr_res_a, mpfr_ptr mpfr_res_g, mpfi_ptr mpf
 
 
 
-void test_diff_input(const mpfr_prec_t mpfi_prec)
+static void test_diff_input(const mpfr_prec_t mpfi_prec)
 {
     mpfr_t mpfr_res_a, mpfr_res_g;
     mpfi_t mpfi_res_a, mpfi_res_g, x, y;
@@ -235,7 +235,7 @@ void test_diff_input(const mpfr_prec_t mpfi_prec)
 
 
 
-void test_same_input_unit(const mpfi_srcptr input)
+static void test_same_input_unit(const mpfi_srcptr input)
 {
     mpfi_t res_a, res_g;
 
@@ -263,7 +263,7 @@ void test_same_input_unit(const mpfi_srcptr input)
 
 
 
-void test_same_input_unit_ui(const mpfr_prec_t mpfi_prec, const unsigned long input)
+static void test_same_input_unit_ui(const mpfr_prec_t mpfi_prec, const unsigned long input)
 {
     mpfi_t x, res_a, res_g;
 
@@ -287,7 +287,7 @@ void test_same_input_unit_ui(const mpfr_prec_t mpfi_prec, const unsigned long in
 
 
 
-void test_same_input(const mpfr_prec_t mpfi_prec)
+static void test_same_input(const mpfr_prec_t mpfi_prec)
 {
     mpfi_t input;
 
@@ -338,7 +338,7 @@ void test_same_input(const mpfr_prec_t mpfi_prec)
 
 
 
-void test_per_prec(const mpfr_prec_t mpfi_prec)
+static void test_per_prec(const mpfr_prec_t mpfi_prec)
 {
     test_same_input(mpfi_prec);
     test_diff_input(mpfi_prec);

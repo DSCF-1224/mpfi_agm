@@ -17,7 +17,7 @@ static const long INPUT_MAX = 5;
 
 
 
-int printf_res(mpfi_srcptr ref, mpfi_srcptr res, mpfi_srcptr x, mpfi_srcptr y)
+static int printf_res(mpfi_srcptr ref, mpfi_srcptr res, mpfi_srcptr x, mpfi_srcptr y)
 {
     printf("\n");
 
@@ -35,7 +35,7 @@ int printf_res(mpfi_srcptr ref, mpfi_srcptr res, mpfi_srcptr x, mpfi_srcptr y)
 
 /* Each endpoint of the result must be as tight as the result for the corresponding point inputs */
 
-void test_tightness_unit(mpfi_srcptr x, mpfi_srcptr y, const mpfr_prec_t prec)
+static void test_tightness_unit(mpfi_srcptr x, mpfi_srcptr y, const mpfr_prec_t prec)
 {
     mpfi_t ref, res, point_x, point_y;
 
@@ -76,7 +76,7 @@ void test_tightness_unit(mpfi_srcptr x, mpfi_srcptr y, const mpfr_prec_t prec)
 
 
 
-void test_tightness_per_prec(const mpfr_prec_t prec)
+static void test_tightness_per_prec(const mpfr_prec_t prec)
 {
     mpfi_t x, y;
 

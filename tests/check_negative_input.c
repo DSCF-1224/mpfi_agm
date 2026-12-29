@@ -10,7 +10,7 @@
 
 
 
-int printf_res(mpfi_srcptr res, mpfi_srcptr x, mpfi_srcptr y)
+static int printf_res(mpfi_srcptr res, mpfi_srcptr x, mpfi_srcptr y)
 {
     printf("\n");
 
@@ -25,7 +25,7 @@ int printf_res(mpfi_srcptr res, mpfi_srcptr x, mpfi_srcptr y)
 
 
 
-void test_negative_input_unit_half(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr y)
+static void test_negative_input_unit_half(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr y)
 {
     mpfi_agm(res, x, y);
 
@@ -35,7 +35,7 @@ void test_negative_input_unit_half(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr y)
 
 
 
-void test_negative_input_unit(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr y)
+static void test_negative_input_unit(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr y)
 {
     test_negative_input_unit_half(res, x, y);
     test_negative_input_unit_half(res, y, x);
@@ -43,7 +43,7 @@ void test_negative_input_unit(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr y)
 
 
 
-void test_negative_input_per_prec(const mpfr_prec_t prec)
+static void test_negative_input_per_prec(const mpfr_prec_t prec)
 {
     mpfi_t res, x, y;
 

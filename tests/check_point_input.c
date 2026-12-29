@@ -17,7 +17,7 @@ static const long WIDTH_INPUT_MIN = 1;
 
 
 
-void mpfr_mpfi_set_inf(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const int sign)
+static void mpfr_mpfi_set_inf(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const int sign)
 {
     mpfr_set_inf(mpfr_res, sign);
 
@@ -26,7 +26,7 @@ void mpfr_mpfi_set_inf(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const int sign)
 
 
 
-void mpfr_mpfi_set_si(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const long src, mpfr_rnd_t rnd)
+static void mpfr_mpfi_set_si(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const long src, mpfr_rnd_t rnd)
 {
     mpfr_set_si(mpfr_res, src, rnd);
 
@@ -35,7 +35,7 @@ void mpfr_mpfi_set_si(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const long src, mpfr
 
 
 
-void mpfr_mpfi_set_zero(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const int sign)
+static void mpfr_mpfi_set_zero(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const int sign)
 {
     mpfr_set_zero(mpfr_res, sign);
 
@@ -44,7 +44,7 @@ void mpfr_mpfi_set_zero(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, const int sign)
 
 
 
-int printf_res_mpfr_and_mpfi(mpfr_srcptr mpfr_x, mpfr_srcptr mpfr_y, mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_x, mpfi_srcptr mpfi_y, mpfi_srcptr mpfi_res)
+static int printf_res_mpfr_and_mpfi(mpfr_srcptr mpfr_x, mpfr_srcptr mpfr_y, mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_x, mpfi_srcptr mpfi_y, mpfi_srcptr mpfi_res)
 {
     printf("\n");
 
@@ -64,7 +64,7 @@ int printf_res_mpfr_and_mpfi(mpfr_srcptr mpfr_x, mpfr_srcptr mpfr_y, mpfr_srcptr
 
 
 
-void test_point_input_unit_half(mpfr_ptr mpfr_res, mpfr_srcptr mpfr_x, mpfr_srcptr mpfr_y, mpfi_ptr mpfi_res, mpfi_srcptr mpfi_x, mpfi_srcptr mpfi_y)
+static void test_point_input_unit_half(mpfr_ptr mpfr_res, mpfr_srcptr mpfr_x, mpfr_srcptr mpfr_y, mpfi_ptr mpfi_res, mpfi_srcptr mpfi_x, mpfi_srcptr mpfi_y)
 {
     mpfi_agm(mpfi_res, mpfi_x, mpfi_y);
 
@@ -92,7 +92,7 @@ void test_point_input_unit_half(mpfr_ptr mpfr_res, mpfr_srcptr mpfr_x, mpfr_srcp
 
 
 
-void test_point_input_unit(mpfr_ptr mpfr_res, mpfr_srcptr mpfr_x, mpfr_srcptr mpfr_y, mpfi_ptr mpfi_res, mpfi_srcptr mpfi_x, mpfi_srcptr mpfi_y)
+static void test_point_input_unit(mpfr_ptr mpfr_res, mpfr_srcptr mpfr_x, mpfr_srcptr mpfr_y, mpfi_ptr mpfi_res, mpfi_srcptr mpfi_x, mpfi_srcptr mpfi_y)
 {
     test_point_input_unit_half(mpfr_res, mpfr_x, mpfr_y, mpfi_res, mpfi_x, mpfi_y);
     test_point_input_unit_half(mpfr_res, mpfr_y, mpfr_x, mpfi_res, mpfi_y, mpfi_x);
@@ -100,7 +100,7 @@ void test_point_input_unit(mpfr_ptr mpfr_res, mpfr_srcptr mpfr_x, mpfr_srcptr mp
 
 
 
-void test_point_input_per_prec(const mpfr_prec_t prec)
+static void test_point_input_per_prec(const mpfr_prec_t prec)
 {
     mpfr_t mpfr_res, mpfr_x, mpfr_y;
     mpfi_t mpfi_res, mpfi_x, mpfi_y;
@@ -207,7 +207,7 @@ void test_point_input_per_prec(const mpfr_prec_t prec)
 
 /* See `TEST_RATIO_EXP_MAX` for the range of the ratio of the inputs */
 
-void test_large_ratio_per_prec(const mpfr_prec_t prec)
+static void test_large_ratio_per_prec(const mpfr_prec_t prec)
 {
     mpfr_t mpfr_res, mpfr_x, mpfr_y;
     mpfi_t mpfi_res, mpfi_x, mpfi_y;
@@ -248,7 +248,7 @@ void test_large_ratio_per_prec(const mpfr_prec_t prec)
 
 /* The results for point inputs must be narrow enough to be used as references by other tests */
 
-void test_point_input_width_per_prec(const mpfr_prec_t prec)
+static void test_point_input_width_per_prec(const mpfr_prec_t prec)
 {
     mpfr_t diam;
     mpfi_t res, x, y;

@@ -10,7 +10,7 @@
 
 
 
-int printf_res(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr nan)
+static int printf_res(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr nan)
 {
     printf("\n");
 
@@ -25,7 +25,7 @@ int printf_res(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr nan)
 
 
 
-void test_nan_unit_half(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr nan)
+static void test_nan_unit_half(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr nan)
 {
     mpfi_agm(res, x, nan);
 
@@ -35,7 +35,7 @@ void test_nan_unit_half(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr nan)
 
 
 
-void test_nan_unit(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr nan)
+static void test_nan_unit(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr nan)
 {
     test_nan_unit_half( res, x   , nan );
     test_nan_unit_half( res, nan , x   );
@@ -43,7 +43,7 @@ void test_nan_unit(mpfi_ptr res, mpfi_srcptr x, mpfi_srcptr nan)
 
 
 
-void test_nan_per_prec(const mpfr_prec_t prec)
+static void test_nan_per_prec(const mpfr_prec_t prec)
 {
     mpfi_t nan, res, x;
 

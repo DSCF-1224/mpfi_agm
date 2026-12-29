@@ -10,7 +10,7 @@
 
 
 
-int printf_res(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcptr x, mpfi_srcptr y)
+static int printf_res(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcptr x, mpfi_srcptr y)
 {
     printf("\n");
 
@@ -27,7 +27,7 @@ int printf_res(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcptr x, mpfi_s
 
 
 
-void test_interval_input_assertion(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcptr x, mpfi_srcptr y, const bool flag_nan)
+static void test_interval_input_assertion(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, mpfi_srcptr x, mpfi_srcptr y, const bool flag_nan)
 {
     if (flag_nan)
     {
@@ -42,7 +42,7 @@ void test_interval_input_assertion(mpfr_srcptr mpfr_res, mpfi_srcptr mpfi_res, m
 
 
 
-void test_interval_input_unit_half(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, mpfi_srcptr x, mpfi_srcptr y)
+static void test_interval_input_unit_half(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, mpfi_srcptr x, mpfi_srcptr y)
 {
     mpfi_agm(mpfi_res, x, y);
 
@@ -63,7 +63,7 @@ void test_interval_input_unit_half(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, mpfi_sr
 
 
 
-void test_interval_input_unit(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, mpfi_srcptr x, mpfi_srcptr y)
+static void test_interval_input_unit(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, mpfi_srcptr x, mpfi_srcptr y)
 {
     test_interval_input_unit_half(mpfr_res, mpfi_res, x, y);
     test_interval_input_unit_half(mpfr_res, mpfi_res, y, x);
@@ -71,7 +71,7 @@ void test_interval_input_unit(mpfr_ptr mpfr_res, mpfi_ptr mpfi_res, mpfi_srcptr 
 
 
 
-void test_interval_input_per_prec(const mpfr_prec_t prec)
+static void test_interval_input_per_prec(const mpfr_prec_t prec)
 {
     mpfr_t mpfr_res;
     mpfi_t mpfi_res, x, y;
