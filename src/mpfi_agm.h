@@ -52,6 +52,24 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2);
 */
 void mpfi_agm_step(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_srcptr op1, mpfi_srcptr op2);
 
+/**
+    @brief Do the same as mpfi_agm_step() with temporaries given by the caller
+
+    This avoids allocating temporaries in every step of an iteration.
+
+    @param[out] res_a The arithmetic mean
+    @param[out] res_g The geometric mean
+    @param[out] tmp_a A temporary for the sum of the operands
+    @param[out] tmp_g A temporary for the product of the operands
+    @param[in]  op1   The first operand
+    @param[in]  op2   The second operand
+
+    @pre No endpoint of `op1` and `op2` is negative. This is not checked.
+    @pre `res_a`, `res_g`, `tmp_a` and `tmp_g` are different variables.
+    @pre `tmp_a` and `tmp_g` are different variables from `op1` and `op2`. Otherwise, the results can be wrong.
+
+    @note `res_a` and `res_g` can be the same variables as `op1` and `op2`.
+*/
 void mpfi_agm_step_tmp(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_ptr tmp_a, mpfi_ptr tmp_g, mpfi_srcptr op1, mpfi_srcptr op2);
 
 #endif /* MPFI_AGM_H */
