@@ -25,7 +25,7 @@ jobs:
             - name: Install dependencies
               run: |
                   sudo apt-get update
-                  sudo apt-get install -y cmake libmpfi-dev valgrind
+                  sudo apt-get install -y libmpfi-dev valgrind
 
             - name: Check library versions
               run: |
@@ -78,7 +78,7 @@ jobs:
             - name: Install dependencies
               run: |
                   sudo apt-get update
-                  sudo apt-get install -y cmake libmpfi-dev
+                  sudo apt-get install -y libmpfi-dev
 
             - name: Configure CMake (${{ matrix.c_compiler }})
               run: |
