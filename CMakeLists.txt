@@ -49,6 +49,19 @@ add_compile_options(
     -Wwrite-strings
 )
 
+if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
+    add_compile_options(
+        -Walloc-zero
+        -Warith-conversion
+        -Wduplicated-branches
+        -Wduplicated-cond
+        -Wjump-misses-init
+        -Wlogical-op
+        -Wtrampolines
+        -fanalyzer
+    )
+endif()
+
 
 
 # Find GMP and MPFR using pkg-config
