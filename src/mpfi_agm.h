@@ -1,3 +1,8 @@
+/**
+    @file
+    @brief Arithmetic-geometric mean (AGM) of MPFI intervals
+*/
+
 #ifndef MPFI_AGM_H
 #define MPFI_AGM_H
 
@@ -7,6 +12,29 @@
 
 
 
+/**
+    @brief Compute an interval that encloses the AGM of every pair of points of two intervals
+
+    The precision of `res` is used for the whole computation.
+
+    Both endpoints of `res` are set to NaN if
+
+    - `op1` or `op2` has a NaN endpoint,
+    - `op1` or `op2` has a negative left endpoint, and neither of them is [0, 0],
+    - one of them is [0, 0], and the other has an infinite endpoint,
+    - one of them has 0 as its left endpoint, and the other is [+inf, +inf], or
+    - the iteration does not converge within its limit.
+
+    If one of them is [0, 0] and the other is finite, `res` is set to [0, 0], even if the other has negative endpoints.
+
+    @param[out] res The result
+    @param[in]  op1 The first operand
+    @param[in]  op2 The second operand
+
+    @note The same variable can be used for `res`, `op1` and `op2`.
+
+    @note `res` is a valid but wide enclosure if the product of the operands overflows or underflows.
+*/
 void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2);
 
 void mpfi_agm_step(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_srcptr op1, mpfi_srcptr op2);
