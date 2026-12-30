@@ -23,7 +23,9 @@ message(STATUS "CMAKE_C_FLAGS_RELEASE : ${CMAKE_C_FLAGS_RELEASE}" )
 
 # Warnings for all targets
 add_compile_options(
-    -Wall -Wextra -Wpedantic
+    -Wall
+    -Wextra
+    -Wpedantic
 )
 
 
