@@ -26,6 +26,27 @@ add_compile_options(
     -Wall
     -Wextra
     -Wpedantic
+    -Wbad-function-cast
+    -Wcast-align
+    -Wcast-qual
+    -Wconversion
+    -Wdouble-promotion
+    -Wfloat-equal
+    -Wformat=2
+    -Wmissing-prototypes
+    -Wnull-dereference
+    -Wold-style-definition
+    -Wpointer-arith
+    -Wredundant-decls
+    -Wshadow
+    -Wsign-conversion
+    -Wstrict-prototypes
+    -Wswitch-default
+    -Wswitch-enum
+    -Wundef
+    -Wunused-macros
+    -Wvla
+    -Wwrite-strings
 )
 
 
