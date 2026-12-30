@@ -31,7 +31,13 @@ jobs:
               run: dpkg -l | grep -E "pkg-config|cmake|libgmp|libmpfr|libmpfi|valgrind"
 
             - name: Configure CMake (${{ matrix.build_type }}, ${{ matrix.c_compiler }})
-              run: cmake -B build -S . -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+              run: |
+                cmake \
+                -B build \
+                -S . \
+                -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+                -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} \
+                -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
 
             - name: Build with CMake
               run: cmake --build build
