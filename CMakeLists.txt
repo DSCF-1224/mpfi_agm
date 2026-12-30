@@ -60,6 +60,11 @@ if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
         -Wtrampolines
         -fanalyzer
     )
+elseif(CMAKE_C_COMPILER_ID STREQUAL "Clang")
+    add_compile_options(
+        -Wdocumentation
+        -Wdocumentation-pedantic
+    )
 endif()
 
 
