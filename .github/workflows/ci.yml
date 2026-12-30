@@ -56,3 +56,40 @@ jobs:
               run: |
                     valgrind --leak-check=full --error-exitcode=1 ./build/examples/demo_steps
                     valgrind --leak-check=full --error-exitcode=1 ./build/examples/demo_width
+
+    # Detect undefined behavior that valgrind can miss
+    # This is a separate job, because ASan does not work under valgrind
+    sanitize:
+
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+
+        steps:
+
+            - uses: actions/checkout@v6
+
+            - name: Install dependencies
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y cmake libmpfi-dev
+
+            - name: Configure CMake
+              run: |
+                cmake \
+                -B build \
+                -S . \
+                -DCMAKE_BUILD_TYPE=Debug \
+                -DCMAKE_C_COMPILER=gcc \
+                -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all" \
+                -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+
+            - name: Build with CMake
+              run: cmake --build build
+
+            - name: Run AGM tests
+              run: ctest --test-dir build --output-on-failure --no-tests=error
+
+            - name: Run AGM examples
+              run: |
+                  ./build/examples/demo_steps
+                  ./build/examples/demo_width
