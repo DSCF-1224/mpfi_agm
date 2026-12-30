@@ -28,7 +28,9 @@ jobs:
                   sudo apt-get install -y cmake libmpfi-dev valgrind
 
             - name: Check library versions
-              run: dpkg -l | grep -E "pkg-config|cmake|libgmp|libmpfr|libmpfi|valgrind"
+              run: |
+                  cmake --version
+                  dpkg -l | grep -E "pkg-config|libgmp|libmpfr|libmpfi|valgrind"
 
             - name: Configure CMake (${{ matrix.build_type }}, ${{ matrix.c_compiler }})
               run: |
