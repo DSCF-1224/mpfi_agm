@@ -37,6 +37,19 @@
 */
 void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2);
 
+/**
+    @brief Compute one step of the AGM iteration: the arithmetic mean and the geometric mean of two intervals
+
+    @param[out] res_a The arithmetic mean
+    @param[out] res_g The geometric mean
+    @param[in]  op1   The first operand
+    @param[in]  op2   The second operand
+
+    @pre No endpoint of `op1` and `op2` is negative. This is not checked.
+    @pre `res_a` and `res_g` are different variables.
+
+    @note `res_a` and `res_g` can be the same variables as `op1` and `op2`.
+*/
 void mpfi_agm_step(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_srcptr op1, mpfi_srcptr op2);
 
 void mpfi_agm_step_tmp(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_ptr tmp_a, mpfi_ptr tmp_g, mpfi_srcptr op1, mpfi_srcptr op2);
