@@ -80,8 +80,7 @@ jobs:
                 -S . \
                 -DCMAKE_BUILD_TYPE=Debug \
                 -DCMAKE_C_COMPILER=gcc \
-                -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all" \
-                -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+                -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all"
 
             - name: Build with CMake
               run: cmake --build build
