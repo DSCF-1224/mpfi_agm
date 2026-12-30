@@ -64,6 +64,11 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 30
 
+        strategy:
+            matrix:
+                c_compiler: [gcc, clang]
+            fail-fast: false
+
         steps:
 
             - uses: actions/checkout@v6
@@ -73,13 +78,13 @@ jobs:
                   sudo apt-get update
                   sudo apt-get install -y cmake libmpfi-dev
 
-            - name: Configure CMake
+            - name: Configure CMake (${{ matrix.c_compiler }})
               run: |
                 cmake \
                 -B build \
                 -S . \
                 -DCMAKE_BUILD_TYPE=Debug \
-                -DCMAKE_C_COMPILER=gcc \
+                -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} \
                 -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all"
 
             - name: Build with CMake
