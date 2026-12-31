@@ -98,16 +98,66 @@ static void test_return_value_per_prec(const mpfr_prec_t prec)
 
 
 
+/* The result can be exact even if the operations to compute it were rounded */
+static void test_exact_after_rounding_per_prec(const mpfr_prec_t prec)
+{
+    mpfi_t res, res_a, res_g, x;
+
+    mpfi_init2( res   , prec );
+    mpfi_init2( res_a , prec );
+    mpfi_init2( res_g , prec );
+    mpfi_init2( x     , prec );
+
+    /*
+        1/3 is used because the product is rounded for every precision.
+        It is 0.010101... in binary, so that its last bit is 1 after rounding to `prec` bits.
+        The square of such a number needs at least `2 * prec - 1` bits.
+        The squares of small integers are exact unless the precision is low.
+    */
+
+    mpfr_set_ui ( &( x->left  ), 1UL                , MPFR_RNDN );
+    mpfr_div_ui ( &( x->left  ), &( x->left  ), 3UL , MPFR_RNDN );
+    mpfr_set    ( &( x->right ), &( x->left  )      , MPFR_RNDN );
+
+
+
+    /* The geometric mean of the same points is not exact, because the product was rounded */
+
+    mpfi_agm_step(res_a, res_g, x, x);
+
+    assert( !mpfr_equal_p( &( res_g->left ), &( res_g->right ) ) );
+
+
+
+    const int inexact = mpfi_agm(res, x, x);
+
+    assert( MPFI_BOTH_ARE_EXACT(inexact) || printf_res(res, x, x, inexact) );
+
+    assert( mpfr_equal_p( &( res->left  ), &( x->left  ) ) || printf_res(res, x, x, inexact) );
+    assert( mpfr_equal_p( &( res->right ), &( x->right ) ) || printf_res(res, x, x, inexact) );
+
+
+
+    mpfi_clear( res   );
+    mpfi_clear( res_a );
+    mpfi_clear( res_g );
+    mpfi_clear( x     );
+}
+
+
+
 int main(void)
 {
     for (int i = 0; i < TEST_PREC_LIST_LEN; i++)
     {
-        test_return_value_per_prec( TEST_PREC_LIST[i] );
+        test_return_value_per_prec         ( TEST_PREC_LIST[i] );
+        test_exact_after_rounding_per_prec ( TEST_PREC_LIST[i] );
     }
 
     for (int i = 0; i < TEST_LOW_PREC_LIST_LEN; i++)
     {
-        test_return_value_per_prec( TEST_LOW_PREC_LIST[i] );
+        test_return_value_per_prec         ( TEST_LOW_PREC_LIST[i] );
+        test_exact_after_rounding_per_prec ( TEST_LOW_PREC_LIST[i] );
     }
 
     return EXIT_SUCCESS;
