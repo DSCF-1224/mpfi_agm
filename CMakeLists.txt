@@ -67,8 +67,8 @@ endif()
 
 # Find GMP and MPFR using pkg-config
 find_package(PkgConfig REQUIRED)
-pkg_check_modules(GMP REQUIRED gmp)
-pkg_check_modules(MPFR REQUIRED mpfr)
+pkg_check_modules(GMP REQUIRED IMPORTED_TARGET gmp)
+pkg_check_modules(MPFR REQUIRED IMPORTED_TARGET mpfr)
 
 # MPFI doesn't have pkg-config, so we find it manually
 find_library(MPFI_LIBRARY NAMES mpfi REQUIRED)
@@ -89,8 +89,8 @@ target_include_directories(mpfi_agm SYSTEM PUBLIC
 )
 
 target_link_libraries(mpfi_agm PUBLIC
-    ${GMP_LIBRARIES}
-    ${MPFR_LIBRARIES}
+    PkgConfig::GMP
+    PkgConfig::MPFR
     ${MPFI_LIBRARY}
 )
 
