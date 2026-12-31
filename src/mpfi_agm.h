@@ -36,6 +36,14 @@
     @note The same variable can be used for `res`, `op1` and `op2`.
 
     @note `res` is a valid but wide enclosure if the product of the operands overflows or underflows.
+
+    @note The inexact flag of MPFR does not tell whether `res` is exact, because it is also set by rounding intermediate results.
+    For example, if `op1` and `op2` are the same point, and the precision of `res` is not lower than theirs,
+    `res` is exact, but the flag is set if the product of the operands was rounded.
+    The return value tells the exactness of each endpoint, because it is determined from the operands and `res`, not from the flag.
+
+    @note The overflow and underflow flags of MPFR can also be set by the product of the operands, even if `res` neither overflows nor underflows.
+    The return value does not tell whether this happened.
 */
 int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2);
 
