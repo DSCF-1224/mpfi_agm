@@ -55,15 +55,17 @@ static void test_negative_input_per_prec(const mpfr_prec_t prec)
 
 
 
+    // The right endpoint of [neg, neg] can also be -0
+
     for (long x_l =  -5; x_l < 0; x_l++)
-    for (long x_r = x_l; x_r < 0; x_r++)
+    for (long x_r = x_l; x_r <= 0; x_r++)
     {
         mpfi_interv_si(x, x_l, x_r);
 
 
 
         for (long y_l =  -5; y_l < 0; y_l++)
-        for (long y_r = y_l; y_r < 0; y_r++)
+        for (long y_r = y_l; y_r <= 0; y_r++)
         {
             mpfi_interv_si(y, y_l, y_r);
 
