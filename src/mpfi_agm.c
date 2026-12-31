@@ -13,7 +13,7 @@
 
 
 
-inline static void mpfi_agm_set_nan(mpfi_ptr x)
+static void mpfi_agm_set_nan(mpfi_ptr x)
 {
     mpfr_set_nan( &( x->left  ) );
     mpfr_set_nan( &( x->right ) );
@@ -21,7 +21,7 @@ inline static void mpfi_agm_set_nan(mpfi_ptr x)
 
 
 
-inline static void mpfi_agm_set_zero(mpfi_ptr x)
+static void mpfi_agm_set_zero(mpfi_ptr x)
 {
     mpfi_set_ui(x, 0);
 }
