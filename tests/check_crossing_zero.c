@@ -1,7 +1,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
- 
+
 #include <mpfr.h>
 #include <mpfi.h>
 #include "../src/mpfi_agm.h"
@@ -87,7 +87,7 @@ static void test_per_prec(const mpfr_prec_t prec)
 
         // [ neg, pos] x [-inf, neg]
         // [-inf, neg] x [ neg, pos]
-    
+
         for (long y_r = -5; y_r < 0; y_r++)
         {
             mpfr_set_inf ( &( y->left  ), -1              );
@@ -120,7 +120,7 @@ static void test_per_prec(const mpfr_prec_t prec)
 
         // [ neg, pos] x [-inf, pos]
         // [-inf, pos] x [ neg, pos]
-    
+
         for (long y_r = 1; y_r < 6; y_r++)
         {
             mpfr_set_inf ( &( y->left  ), -1              );
@@ -133,7 +133,7 @@ static void test_per_prec(const mpfr_prec_t prec)
 
         // [neg,  pos] x [neg, +inf]
         // [neg, +inf] x [neg,  pos]
-    
+
         for (long y_l = -5; y_l < 0; y_l++)
         {
             mpfr_set_si  ( &( y->left  ), y_l , MPFR_RNDN );
@@ -166,7 +166,7 @@ static void test_per_prec(const mpfr_prec_t prec)
 
         // [neg,  pos] x [pos, +inf]
         // [pos, +inf] x [neg,  pos]
-    
+
         for (long y_l = 1; y_l < 6; y_l++)
         {
             mpfr_set_si  ( &( y->left  ), y_l , MPFR_RNDN );
