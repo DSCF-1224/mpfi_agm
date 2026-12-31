@@ -224,7 +224,7 @@ void mpfi_agm_step_tmp(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_ptr tmp_a, mpfi_ptr 
 
 
 
-    /* STEP.2.2 compute the geometric mean mean */
+    /* STEP.2.2 compute the geometric mean */
 
     mpfr_sqrt(&( res_g->left  ), &( tmp_g->left  ), MPFR_RNDD);
     mpfr_sqrt(&( res_g->right ), &( tmp_g->right ), MPFR_RNDU);
