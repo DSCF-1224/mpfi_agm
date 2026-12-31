@@ -57,6 +57,7 @@ jobs:
             - name: Run AGM examples
               run: |
                     valgrind --leak-check=full --error-exitcode=1 ./build/examples/demo_steps
+                    valgrind --leak-check=full --error-exitcode=1 ./build/examples/demo_usage
                     valgrind --leak-check=full --error-exitcode=1 ./build/examples/demo_width
 
     # Detect undefined behavior that valgrind can miss
@@ -98,4 +99,5 @@ jobs:
             - name: Run AGM examples
               run: |
                   ./build/examples/demo_steps
+                  ./build/examples/demo_usage
                   ./build/examples/demo_width
