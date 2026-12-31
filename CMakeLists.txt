@@ -88,7 +88,7 @@ target_include_directories(mpfi_agm SYSTEM PUBLIC
     ${MPFI_INCLUDE_DIR}
 )
 
-target_link_libraries(mpfi_agm PRIVATE
+target_link_libraries(mpfi_agm PUBLIC
     ${GMP_LIBRARIES}
     ${MPFR_LIBRARIES}
     ${MPFI_LIBRARY}
