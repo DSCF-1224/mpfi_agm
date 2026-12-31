@@ -7,6 +7,19 @@ permissions:
 
 jobs:
 
+    # GitHub cannot include a file in README.md
+    check-readme:
+
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+
+        steps:
+
+            - uses: actions/checkout@v6
+
+            - name: Check that the example in README.md is the same as demo_usage.c
+              run: sed -n '/^```c$/,/^```$/{//!p}' README.md | diff - examples/demo_usage.c
+
     build-and-test:
 
         runs-on: ubuntu-latest
