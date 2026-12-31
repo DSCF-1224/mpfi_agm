@@ -6,11 +6,7 @@ project(mpfi_agm LANGUAGES C)
 
 if (NOT CMAKE_BUILD_TYPE)
     message(FATAL_ERROR "`CMAKE_BUILD_TYPE` not specified")
-elseif(CMAKE_BUILD_TYPE STREQUAL "Debug")
-    set(CMAKE_C_FLAGS_DEBUG "-O0 -g")
-elseif(CMAKE_BUILD_TYPE STREQUAL "Release")
-    set(CMAKE_C_FLAGS_RELEASE "-O3")
-else()
+elseif(NOT CMAKE_BUILD_TYPE MATCHES "^(Debug|Release)$")
     message(FATAL_ERROR "Invalid `CMAKE_BUILD_TYPE`: ${CMAKE_BUILD_TYPE}")
 endif()
 
