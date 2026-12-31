@@ -1,3 +1,5 @@
+#include <stdbool.h>
+
 #include "mpfi_agm.h"
 
 
