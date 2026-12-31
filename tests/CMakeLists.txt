@@ -2,6 +2,11 @@
 function(add_mpfi_test test_name source_file)
     add_executable(${test_name} ${source_file})
 
+    # The tests check the results by `assert`
+    target_compile_options(${test_name} PRIVATE
+        -UNDEBUG
+    )
+
     target_link_libraries(${test_name} PRIVATE
         mpfi_agm
     )
