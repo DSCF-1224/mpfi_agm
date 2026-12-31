@@ -132,6 +132,13 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
         mpfi_agm_step_tmp(res_a, res_g, tmp_a, tmp_g, res_a, res_g);
 
         /*
+            The product of 0 and +inf is NaN, and it remains in all following iterations.
+            It is enough to check the geometric mean, because the sum of 0 and +inf is +inf.
+        */
+
+        if ( mpfi_nan_p(res_g) ) break;
+
+        /*
             The hull of both means always encloses the AGM.
             The intersection with the previous hull discards the growth caused by rounding errors.
         */
