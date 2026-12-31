@@ -26,11 +26,26 @@ inline static void mpfi_agm_set_zero(mpfi_ptr x)
 
 
 
-void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
+/*
+    The AGM of two different positive numbers is never exact.
+    The return values of the internal operations cannot be used,
+    because the result can be exact even if some of them were rounded.
+*/
+static bool mpfi_agm_is_exact(mpfr_srcptr res, mpfr_srcptr op1, mpfr_srcptr op2)
+{
+    if ( mpfr_zero_p(op1) || mpfr_zero_p(op2) ) return mpfr_zero_p(res);
+    if ( mpfr_inf_p(op1)  || mpfr_inf_p(op2)  ) return mpfr_inf_p(res);
+
+    return mpfr_equal_p(op1, op2) && mpfr_equal_p(res, op1);
+}
+
+
+
+int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 {
     if( mpfi_nan_p(op1) || mpfi_nan_p(op2) )
     {
-        mpfi_agm_set_nan(res); return;
+        mpfi_agm_set_nan(res); return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
     }
 
 
@@ -46,7 +61,7 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
             mpfi_agm_set_zero(res);
         }
 
-        return;
+        return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
     }
 
     if( mpfi_is_zero(op2) )
@@ -60,14 +75,14 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
             mpfi_agm_set_zero(res);
         }
 
-        return;
+        return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
     }
 
 
 
     if ( (mpfr_sgn( &(op1->left) ) < 0) || (mpfr_sgn( &(op2->left) ) < 0) )
     {
-        mpfi_agm_set_nan(res); return;
+        mpfi_agm_set_nan(res); return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
     }
 
 
@@ -75,6 +90,8 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
     const mpfr_prec_t mpfi_prec = mpfi_get_prec(res);
 
     bool is_converged = false;
+
+    int inexact = MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
 
     mpfi_t hull, hull_prev, res_a, res_a_prev, res_g, res_g_prev, tmp_a, tmp_g;
 
@@ -127,6 +144,11 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
     if (is_converged)
     {
+        /* `res` can be the same variable as `op1` or `op2`, so that this must precede the assignment to `res` */
+
+        if ( !mpfi_agm_is_exact( &( hull->left  ), &( op1->left  ), &( op2->left  ) ) ) inexact += MPFI_FLAGS_LEFT_ENDPOINT_INEXACT;
+        if ( !mpfi_agm_is_exact( &( hull->right ), &( op1->right ), &( op2->right ) ) ) inexact += MPFI_FLAGS_RIGHT_ENDPOINT_INEXACT;
+
         mpfi_set(res, hull);
     }
     else
@@ -144,6 +166,10 @@ void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
     mpfi_clear( res_g_prev      );
     mpfi_clear( tmp_a           );
     mpfi_clear( tmp_g           );
+
+
+
+    return inexact;
 }
 
 

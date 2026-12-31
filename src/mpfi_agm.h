@@ -31,11 +31,13 @@
     @param[in]  op1 The first operand
     @param[in]  op2 The second operand
 
+    @return The exactness of both endpoints of `res`, as the functions of MPFI do. It is 0 if they are NaN.
+
     @note The same variable can be used for `res`, `op1` and `op2`.
 
     @note `res` is a valid but wide enclosure if the product of the operands overflows or underflows.
 */
-void mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2);
+int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2);
 
 /**
     @brief Compute one step of the AGM iteration: the arithmetic mean and the geometric mean of two intervals
