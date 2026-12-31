@@ -79,7 +79,7 @@ find_path(MPFI_INCLUDE_DIR mpfi.h REQUIRED)
 # Compiled library target for mpfi_agm
 add_library(mpfi_agm src/mpfi_agm.c)
 
-target_include_directories(mpfi_agm PRIVATE
+target_include_directories(mpfi_agm PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
