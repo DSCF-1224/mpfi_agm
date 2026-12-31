@@ -83,6 +83,11 @@ target_include_directories(mpfi_agm PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
+# `mpfi_agm.h` includes `mpfi.h`
+target_include_directories(mpfi_agm SYSTEM PUBLIC
+    ${MPFI_INCLUDE_DIR}
+)
+
 target_link_libraries(mpfi_agm PRIVATE
     ${GMP_LIBRARIES}
     ${MPFR_LIBRARIES}
