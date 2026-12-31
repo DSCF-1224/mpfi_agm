@@ -12,9 +12,9 @@
 
 
 /*
-    The same variable can be used for the result and the operands of `mpfi_agm`.
-    The references are computed by `mpfi_agm` itself with different variables,
-    and are validated in `check_interval_input`, `check_return_value` and `check_signed_zero`.
+    The same variable can be used for the results and the operands.
+    The references are computed by the same functions with different variables,
+    and are validated in `check_interval_input`, `check_return_value`, `check_signed_zero` and `check_step`.
 */
 
 static const long INPUT_MIN = 0;
@@ -98,6 +98,45 @@ static void test_agm(mpfi_srcptr x, mpfi_srcptr y, const mpfr_prec_t prec)
 
 
 
+static void test_step(mpfi_srcptr x, mpfi_srcptr y, const mpfr_prec_t prec)
+{
+    mpfi_t ref_a, ref_g, u, v;
+
+    mpfi_init2( ref_a , prec );
+    mpfi_init2( ref_g , prec );
+    mpfi_init2( u     , prec );
+    mpfi_init2( v     , prec );
+
+
+
+    mpfi_agm_step(ref_a, ref_g, x, y);
+
+    mpfi_set(u, x);
+    mpfi_set(v, y);
+
+    mpfi_agm_step(u, v, u, v);
+
+    assert( is_same_interval(u, ref_a) || printf_res(ref_a, u, x, y) );
+    assert( is_same_interval(v, ref_g) || printf_res(ref_g, v, x, y) );
+
+    mpfi_set(u, x);
+    mpfi_set(v, y);
+
+    mpfi_agm_step(v, u, u, v);
+
+    assert( is_same_interval(v, ref_a) || printf_res(ref_a, v, x, y) );
+    assert( is_same_interval(u, ref_g) || printf_res(ref_g, u, x, y) );
+
+
+
+    mpfi_clear( ref_a );
+    mpfi_clear( ref_g );
+    mpfi_clear( u     );
+    mpfi_clear( v     );
+}
+
+
+
 static void test_per_prec(const mpfr_prec_t prec)
 {
     mpfi_t x, y;
@@ -116,6 +155,7 @@ static void test_per_prec(const mpfr_prec_t prec)
         mpfi_interv_si( y, y_l, y_r );
 
         test_agm(x, y, prec);
+        test_step(x, y, prec);
     }
 
 
