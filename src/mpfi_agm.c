@@ -162,6 +162,10 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
         if ( !mpfi_agm_is_exact( &( hull->right ), &( op1->right ), &( op2->right ) ) ) inexact += MPFI_FLAGS_RIGHT_ENDPOINT_INEXACT;
 
         mpfi_set(res, hull);
+
+        /* The left endpoint is -0 if that of an operand is -0 */
+
+        mpfi_agm_normalize_zero(res);
     }
     else
     {
