@@ -11,4 +11,5 @@ endfunction()
 
 # Add all examples
 add_mpfi_example(demo_steps demo_steps.c)
+add_mpfi_example(demo_usage demo_usage.c)
 add_mpfi_example(demo_width demo_width.c)
