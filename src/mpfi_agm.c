@@ -27,6 +27,18 @@ inline static void mpfi_agm_set_zero(mpfi_ptr x)
 
 
 /*
+    A valid interval of MPFI has neither -0 as its left endpoint nor +0 as its right endpoint.
+    https://gitlab.inria.fr/mpfi/mpfi/-/blob/1.5.4/mpfi/doc/mpfi.texi#L435-443
+*/
+static void mpfi_agm_normalize_zero(mpfi_ptr x)
+{
+    if ( mpfr_zero_p( &( x->left  ) ) ) mpfr_set_zero( &( x->left  ),  1 );
+    if ( mpfr_zero_p( &( x->right ) ) ) mpfr_set_zero( &( x->right ), -1 );
+}
+
+
+
+/*
     The AGM of two different positive numbers is never exact.
     The return values of the internal operations cannot be used,
     because the result can be exact even if some of them were rounded.
@@ -212,4 +224,11 @@ void mpfi_agm_step_tmp(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_ptr tmp_a, mpfi_ptr 
 
     mpfr_sqrt(&( res_g->left  ), &( tmp_g->left  ), MPFR_RNDD);
     mpfr_sqrt(&( res_g->right ), &( tmp_g->right ), MPFR_RNDU);
+
+
+
+    /* STEP.3 normalize the zeros, because e.g. the product of two -0 is +0 */
+
+    mpfi_agm_normalize_zero(res_a);
+    mpfi_agm_normalize_zero(res_g);
 }
