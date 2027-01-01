@@ -57,14 +57,14 @@ static bool mpfi_agm_is_exact(mpfr_srcptr res, mpfr_srcptr op1, mpfr_srcptr op2)
 
 int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 {
-    if( mpfi_nan_p(op1) || mpfi_nan_p(op2) )
+    if ( mpfi_nan_p(op1) || mpfi_nan_p(op2) )
     {
         mpfi_agm_set_nan(res); return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
     }
 
 
 
-    if( mpfi_is_zero(op1) )
+    if ( mpfi_is_zero(op1) )
     {
         if ( mpfi_inf_p(op2) )
         {
@@ -78,7 +78,7 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
         return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
     }
 
-    if( mpfi_is_zero(op2) )
+    if ( mpfi_is_zero(op2) )
     {
         if ( mpfi_inf_p(op1) )
         {
