@@ -76,6 +76,8 @@ void mpfi_agm_step(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_srcptr op1, mpfi_srcptr 
     @pre `tmp` is a different variable from `op1` and `op2`. Otherwise, the results can be wrong.
 
     @note `res_a` and `res_g` can be the same variables as `op1` and `op2`.
+
+    @note `res_g` can be wider if the precision of `tmp` is lower than that of `res_g`.
 */
 void mpfi_agm_step_tmp(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_ptr tmp, mpfi_srcptr op1, mpfi_srcptr op2);
 
