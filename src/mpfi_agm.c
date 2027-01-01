@@ -23,9 +23,9 @@ static int mpfi_agm_set_nan(mpfi_ptr x)
 
 
 
-static void mpfi_agm_set_zero(mpfi_ptr x)
+static int mpfi_agm_set_zero(mpfi_ptr x)
 {
-    mpfi_set_ui(x, 0);
+    return mpfi_set_ui(x, 0);
 }
 
 
@@ -74,9 +74,7 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
         }
         else
         {
-            mpfi_agm_set_zero(res);
-
-            return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
+            return mpfi_agm_set_zero(res);
         }
     }
 
