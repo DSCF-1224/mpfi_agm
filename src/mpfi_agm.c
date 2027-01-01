@@ -111,12 +111,12 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
 
 
-    mpfi_init2( hull            , mpfi_prec );
-    mpfi_init2( hull_prev       , mpfi_prec );
-    mpfi_init2( res_a           , mpfi_prec );
-    mpfi_init2( res_g           , mpfi_prec );
-    mpfi_init2( tmp_a           , mpfi_prec );
-    mpfi_init2( tmp_g           , mpfi_prec );
+    mpfi_init2( hull      , mpfi_prec );
+    mpfi_init2( hull_prev , mpfi_prec );
+    mpfi_init2( res_a     , mpfi_prec );
+    mpfi_init2( res_g     , mpfi_prec );
+    mpfi_init2( tmp_a     , mpfi_prec );
+    mpfi_init2( tmp_g     , mpfi_prec );
 
 
 
@@ -179,12 +179,12 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
 
 
-    mpfi_clear( hull            );
-    mpfi_clear( hull_prev       );
-    mpfi_clear( res_a           );
-    mpfi_clear( res_g           );
-    mpfi_clear( tmp_a           );
-    mpfi_clear( tmp_g           );
+    mpfi_clear( hull      );
+    mpfi_clear( hull_prev );
+    mpfi_clear( res_a     );
+    mpfi_clear( res_g     );
+    mpfi_clear( tmp_a     );
+    mpfi_clear( tmp_g     );
 
 
 
