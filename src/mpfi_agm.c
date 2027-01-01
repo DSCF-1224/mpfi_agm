@@ -93,7 +93,7 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
     int inexact = MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
 
-    mpfi_t hull, hull_prev, res_a, res_g, tmp_a, tmp_g;
+    mpfi_t hull, hull_prev, res_a, res_g, tmp;
 
 
 
@@ -101,8 +101,7 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
     mpfi_init2( hull_prev , mpfi_prec );
     mpfi_init2( res_a     , mpfi_prec );
     mpfi_init2( res_g     , mpfi_prec );
-    mpfi_init2( tmp_a     , mpfi_prec );
-    mpfi_init2( tmp_g     , mpfi_prec );
+    mpfi_init2( tmp       , mpfi_prec );
 
 
 
@@ -115,7 +114,7 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
     for (mpfr_prec_t i = 0; i < mpfi_prec + MPFI_AGM_EXTRA_ITERATIONS; i++)
     {
-        mpfi_agm_step_tmp(res_a, res_g, tmp_a, tmp_g, res_a, res_g);
+        mpfi_agm_step_tmp(res_a, res_g, tmp, res_a, res_g);
 
         /*
             The product of 0 and +inf is NaN, and it remains in all following iterations.
@@ -169,8 +168,7 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
     mpfi_clear( hull_prev );
     mpfi_clear( res_a     );
     mpfi_clear( res_g     );
-    mpfi_clear( tmp_a     );
-    mpfi_clear( tmp_g     );
+    mpfi_clear( tmp       );
 
 
 
@@ -181,46 +179,44 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
 void mpfi_agm_step(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_srcptr op1, mpfi_srcptr op2)
 {
-    mpfi_t tmp_a, tmp_g;
+    mpfi_t tmp;
 
-    mpfi_init2(tmp_a, mpfi_get_prec(res_a));
-    mpfi_init2(tmp_g, mpfi_get_prec(res_g));
+    mpfi_init2(tmp, mpfi_get_prec(res_g));
 
-    mpfi_agm_step_tmp(res_a, res_g, tmp_a, tmp_g, op1, op2);
+    mpfi_agm_step_tmp(res_a, res_g, tmp, op1, op2);
 
-    mpfi_clear(tmp_a);
-    mpfi_clear(tmp_g);
+    mpfi_clear(tmp);
 }
 
 
 
-void mpfi_agm_step_tmp(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_ptr tmp_a, mpfi_ptr tmp_g, mpfi_srcptr op1, mpfi_srcptr op2)
+void mpfi_agm_step_tmp(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_ptr tmp, mpfi_srcptr op1, mpfi_srcptr op2)
 {
-    /* STEP.1 compute both intermediates */
+    /* STEP.1 compute the product, which must not overwrite the operands because the sum also needs them */
 
-    mpfr_add(&( tmp_a->left  ), &( op1->left  ), &( op2->left  ), MPFR_RNDD);
-    mpfr_add(&( tmp_a->right ), &( op1->right ), &( op2->right ), MPFR_RNDU);
-
-    mpfr_mul(&( tmp_g->left  ), &( op1->left  ), &( op2->left  ), MPFR_RNDD);
-    mpfr_mul(&( tmp_g->right ), &( op1->right ), &( op2->right ), MPFR_RNDU);
+    mpfr_mul(&( tmp->left  ), &( op1->left  ), &( op2->left  ), MPFR_RNDD);
+    mpfr_mul(&( tmp->right ), &( op1->right ), &( op2->right ), MPFR_RNDU);
 
 
 
-    /* STEP.2.1 compute the arithmetic mean */
+    /* STEP.2 compute the arithmetic mean */
 
-    mpfr_div_ui(&( res_a->left  ), &( tmp_a->left  ), 2UL, MPFR_RNDD);
-    mpfr_div_ui(&( res_a->right ), &( tmp_a->right ), 2UL, MPFR_RNDU);
+    mpfr_add(&( res_a->left  ), &( op1->left  ), &( op2->left  ), MPFR_RNDD);
+    mpfr_add(&( res_a->right ), &( op1->right ), &( op2->right ), MPFR_RNDU);
 
-
-
-    /* STEP.2.2 compute the geometric mean */
-
-    mpfr_sqrt(&( res_g->left  ), &( tmp_g->left  ), MPFR_RNDD);
-    mpfr_sqrt(&( res_g->right ), &( tmp_g->right ), MPFR_RNDU);
+    mpfr_div_ui(&( res_a->left  ), &( res_a->left  ), 2UL, MPFR_RNDD);
+    mpfr_div_ui(&( res_a->right ), &( res_a->right ), 2UL, MPFR_RNDU);
 
 
 
-    /* STEP.3 normalize the zeros, because e.g. the product of two -0 is +0 */
+    /* STEP.3 compute the geometric mean */
+
+    mpfr_sqrt(&( res_g->left  ), &( tmp->left  ), MPFR_RNDD);
+    mpfr_sqrt(&( res_g->right ), &( tmp->right ), MPFR_RNDU);
+
+
+
+    /* STEP.4 normalize the zeros, because e.g. the product of two -0 is +0 */
 
     mpfi_agm_normalize_zero(res_a);
     mpfi_agm_normalize_zero(res_g);

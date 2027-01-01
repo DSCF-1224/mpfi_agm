@@ -15,7 +15,7 @@ static void demo_steps(const mpfr_prec_t mpfi_prec, const unsigned long init_x, 
     mpfi_t x, y;
     mpfi_t intersection_xy, union_xy, union_xy_prev;
     mpfi_t res_a, res_g;
-    mpfi_t tmp_a, tmp_g;
+    mpfi_t tmp;
 
     // Initialize all variables
     mpfi_init2( x                , mpfi_prec );
@@ -25,8 +25,7 @@ static void demo_steps(const mpfr_prec_t mpfi_prec, const unsigned long init_x, 
     mpfi_init2( union_xy_prev    , mpfi_prec );
     mpfi_init2( res_a            , mpfi_prec );
     mpfi_init2( res_g            , mpfi_prec );
-    mpfi_init2( tmp_a            , mpfi_prec );
-    mpfi_init2( tmp_g            , mpfi_prec );
+    mpfi_init2( tmp              , mpfi_prec );
     mpfr_init2( wid_x            , mpfi_prec );
     mpfr_init2( wid_y            , mpfi_prec );
     mpfr_init2( wid_intersection , mpfi_prec );
@@ -97,7 +96,7 @@ static void demo_steps(const mpfr_prec_t mpfi_prec, const unsigned long init_x, 
         printf("\n\n");
 
 
-        mpfi_agm_step_tmp(res_a, res_g, tmp_a, tmp_g, x, y);
+        mpfi_agm_step_tmp(res_a, res_g, tmp, x, y);
 
         mpfi_set(      x       , res_a    );
         mpfi_set(       y      , res_g    );
@@ -112,8 +111,7 @@ static void demo_steps(const mpfr_prec_t mpfi_prec, const unsigned long init_x, 
     mpfi_clear( union_xy_prev    );
     mpfi_clear( res_a            );
     mpfi_clear( res_g            );
-    mpfi_clear( tmp_a            );
-    mpfi_clear( tmp_g            );
+    mpfi_clear( tmp              );
     mpfr_clear( wid_x            );
     mpfr_clear( wid_y            );
     mpfr_clear( wid_intersection );
