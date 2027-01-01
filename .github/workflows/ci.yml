@@ -1,0 +1,116 @@
+name: CI
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+    contents: read
+
+jobs:
+
+    # GitHub cannot include a file in README.md
+    check-readme:
+
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+
+        steps:
+
+            - uses: actions/checkout@v6
+
+            - name: Check that the example in README.md is the same as demo_usage.c
+              run: sed -n '/^```c$/,/^```$/{//!p}' README.md | diff - examples/demo_usage.c
+
+    build-and-test:
+
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+
+        strategy:
+            matrix:
+                build_type: [Debug, Release]
+                c_compiler: [gcc, clang]
+            fail-fast: false
+
+        steps:
+
+            - uses: actions/checkout@v6
+
+            - name: Install dependencies
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y --no-install-recommends libmpfi-dev valgrind
+
+            - name: Check library versions
+              run: |
+                  cmake --version
+                  dpkg -l | grep -E "pkg-config|libgmp|libmpfr|libmpfi|valgrind"
+
+            - name: Configure CMake (${{ matrix.build_type }}, ${{ matrix.c_compiler }})
+              run: |
+                cmake \
+                -B build \
+                -S . \
+                -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} \
+                -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} \
+                -DCMAKE_COMPILE_WARNING_AS_ERROR=ON
+
+            - name: Build with CMake
+              run: cmake --build build
+
+            - name: Run version checker
+              run: ./build/tests/check_versions
+
+            - name: Run AGM tests
+              run: ctest --test-dir build --output-on-failure --no-tests=error -T memcheck
+
+            - name: Show memcheck logs
+              if: failure()
+              run: tail -n +1 build/Testing/Temporary/MemoryChecker.*.log
+
+            - name: Run AGM examples
+              run: |
+                    valgrind --leak-check=full --error-exitcode=1 ./build/examples/demo_steps
+                    valgrind --leak-check=full --error-exitcode=1 ./build/examples/demo_usage
+                    valgrind --leak-check=full --error-exitcode=1 ./build/examples/demo_width
+
+    # Detect undefined behavior that valgrind can miss
+    # This is a separate job, because ASan does not work under valgrind
+    sanitize:
+
+        runs-on: ubuntu-latest
+        timeout-minutes: 5
+
+        strategy:
+            matrix:
+                c_compiler: [gcc, clang]
+            fail-fast: false
+
+        steps:
+
+            - uses: actions/checkout@v6
+
+            - name: Install dependencies
+              run: |
+                  sudo apt-get update
+                  sudo apt-get install -y libmpfi-dev
+
+            - name: Configure CMake (${{ matrix.c_compiler }})
+              run: |
+                cmake \
+                -B build \
+                -S . \
+                -DCMAKE_BUILD_TYPE=Debug \
+                -DCMAKE_C_COMPILER=${{ matrix.c_compiler }} \
+                -DCMAKE_C_FLAGS="-fsanitize=address,undefined -fno-sanitize-recover=all"
+
+            - name: Build with CMake
+              run: cmake --build build
+
+            - name: Run AGM tests
+              run: ctest --test-dir build --output-on-failure --no-tests=error
+
+            - name: Run AGM examples
+              run: |
+                  ./build/examples/demo_steps
+                  ./build/examples/demo_usage
+                  ./build/examples/demo_width
