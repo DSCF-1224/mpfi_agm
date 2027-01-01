@@ -204,8 +204,8 @@ void mpfi_agm_step_tmp(mpfi_ptr res_a, mpfi_ptr res_g, mpfi_ptr tmp, mpfi_srcptr
     mpfr_add(&( res_a->left  ), &( op1->left  ), &( op2->left  ), MPFR_RNDD);
     mpfr_add(&( res_a->right ), &( op1->right ), &( op2->right ), MPFR_RNDU);
 
-    mpfr_div_ui(&( res_a->left  ), &( res_a->left  ), 2UL, MPFR_RNDD);
-    mpfr_div_ui(&( res_a->right ), &( res_a->right ), 2UL, MPFR_RNDU);
+    mpfr_div_2ui(&( res_a->left  ), &( res_a->left  ), 1UL, MPFR_RNDD);
+    mpfr_div_2ui(&( res_a->right ), &( res_a->right ), 1UL, MPFR_RNDU);
 
 
 
