@@ -13,10 +13,12 @@
 
 
 
-static void mpfi_agm_set_nan(mpfi_ptr x)
+static int mpfi_agm_set_nan(mpfi_ptr x)
 {
     mpfr_set_nan( &( x->left  ) );
     mpfr_set_nan( &( x->right ) );
+
+    return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
 }
 
 
@@ -59,7 +61,7 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 {
     if ( mpfi_nan_p(op1) || mpfi_nan_p(op2) )
     {
-        mpfi_agm_set_nan(res); return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
+        return mpfi_agm_set_nan(res);
     }
 
 
@@ -68,21 +70,21 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
     {
         if ( mpfi_inf_p(op1) || mpfi_inf_p(op2) )
         {
-            mpfi_agm_set_nan(res);
+            return mpfi_agm_set_nan(res);
         }
         else
         {
             mpfi_agm_set_zero(res);
-        }
 
-        return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
+            return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
+        }
     }
 
 
 
     if ( (mpfr_sgn( &(op1->left) ) < 0) || (mpfr_sgn( &(op2->left) ) < 0) )
     {
-        mpfi_agm_set_nan(res); return MPFI_FLAGS_BOTH_ENDPOINTS_EXACT;
+        return mpfi_agm_set_nan(res);
     }
 
 
@@ -160,7 +162,7 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
     }
     else
     {
-        mpfi_agm_set_nan(res);
+        inexact = mpfi_agm_set_nan(res);
     }
 
 
