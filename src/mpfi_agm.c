@@ -80,7 +80,7 @@ int mpfi_agm(mpfi_ptr res, mpfi_srcptr op1, mpfi_srcptr op2)
 
 
 
-    if ( (mpfr_sgn( &(op1->left) ) < 0) || (mpfr_sgn( &(op2->left) ) < 0) )
+    if ( !mpfi_is_nonneg(op1) || !mpfi_is_nonneg(op2) )
     {
         return mpfi_agm_set_nan(res);
     }
