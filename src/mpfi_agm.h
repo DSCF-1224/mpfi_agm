@@ -1,6 +1,21 @@
 /**
     @file
     @brief Arithmetic-geometric mean (AGM) of MPFI intervals
+
+    The inputs and outputs are implemented to be the same as those of the functions of MPFR and MPFI:
+
+    - Order of the arguments
+      - MPFR: https://gitlab.inria.fr/mpfr/mpfr/-/blob/4.2.1/doc/mpfr.texi#L856-857
+      - MPFI: https://gitlab.inria.fr/mpfi/mpfi/-/blob/1.5.4/mpfi/doc/mpfi.texi#L503-504
+    - Same variable for input and output
+      - MPFR: https://gitlab.inria.fr/mpfr/mpfr/-/blob/4.2.1/doc/mpfr.texi#L858-860
+      - MPFI: https://gitlab.inria.fr/mpfi/mpfi/-/blob/1.5.4/mpfi/doc/mpfi.texi#L506-507
+    - Precision of the inputs
+      - MPFR: https://gitlab.inria.fr/mpfr/mpfr/-/blob/4.2.1/doc/mpfr.texi#L971-972
+    - Rounding of the outputs
+      - MPFI: https://gitlab.inria.fr/mpfi/mpfi/-/blob/1.5.4/mpfi/doc/mpfi.texi#L822
+    - Signs of zeros
+      - MPFI: https://gitlab.inria.fr/mpfi/mpfi/-/blob/1.5.4/mpfi/doc/mpfi.texi#L435-443
 */
 
 #ifndef MPFI_AGM_H
